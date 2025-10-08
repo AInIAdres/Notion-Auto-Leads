@@ -1,0 +1,29 @@
+# Notion Leads Auto
+
+Sincroniza un CSV de leads a una base de datos de Notion. Modo opcional de enriquecimiento con OpenAI para clasificar prioridad del lead.
+
+## Casos de uso
+- CRM ligero en Notion sin pagar herramientas extra.
+- Clasificación rápida de leads con IA (opcional).
+
+## Requisitos
+- Python 3.10+
+- `.env` con:
+  - `NOTION_API_KEY=secret_xxx`
+  - `NOTION_DB_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxx`
+  - `OPENAI_API_KEY=sk-...` (opcional)
+- CSV con columnas: `name,email,company,notes`
+
+## Instalación
+```bash
+pip install -r requirements.txt
+```
+
+## Ejecución
+```bash
+python main.py --csv ./leads.csv --enrich true
+```
+
+## Notas
+- Si no defines `OPENAI_API_KEY`, el campo `priority` se marca `unknown`.
+- Requiere una base de datos de Notion con propiedades: Name (title), Email (email), Company (rich_text), Notes (rich_text), Priority (select).
